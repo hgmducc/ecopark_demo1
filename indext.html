@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ecopark Hưng Yên – Trang chủ</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --brand: #66FF33;
+      --brand-dark: #52cc29;
+      --text: #0f172a;
+      --sub: #64748b;
+      --line: #e2e8f0;
+      --card: #fff;
+      --red: #ef4444;
+      --shadow: 0 8px 24px rgba(15,23,42,.08);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Header styles */
+    header {
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-brand {
+      background: var(--brand);
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .btn-brand:hover {
+      background: var(--brand-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 255, 51, 0.3);
+    }
+
+    .brand {
+      color: var(--brand);
+    }
+
+    /* Hero animations */
+    [data-fade] {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* Projects Card Styles */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .box-image {
+      position: relative;
+    }
+
+    .box-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-ribbon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: linear-gradient(135deg, #ff7a18, #ff3f81);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 14px 8px 12px;
+      border-bottom-right-radius: 12px;
+      font-size: 12px;
+      z-index: 10;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .thumb {
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .thumb:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    .thumb.active {
+      border-color: var(--brand);
+    }
+
+    .project-content {
+      padding: 14px 16px 6px;
+      flex: 1;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin: 2px 0 8px;
+      color: var(--text);
+    }
+
+    .project-addr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sub);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .project-info {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--sub);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .project-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0;
+      border-top: 1px dashed var(--line);
+    }
+
+    .project-price {
+      font-size: 15px;
+    }
+
+    .project-price b {
+      color: var(--red);
+    }
+
+    .project-cta {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      padding: 12px 16px 16px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn.primary {
+      border-color: transparent;
+      background: var(--brand);
+      color: #000;
+    }
+
+    .btn.primary:hover {
+      background: var(--brand-dark);
+    }
+
+    /* Feature card styles */
+    .feature-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(102, 255, 51, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(102, 255, 51, 0.2);
+    }
+
+    .icon-box {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #f0fff0, #e0ffe0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="text-gray-800 overflow-x-hidden">
+
+  <header class="fixed inset-x-0 top-0 z-50 bg-white/70 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="/logo2.png" alt="Ecopark" class="h-10 w-auto">
+      </div>
+      <nav class="hidden md:flex items-center gap-6 font-medium">
+        <a href="#hero" class="hover:text-[#66FF33]">Trang chủ</a>
+        <a href="#about" class="hover:text-[#66FF33]">Giới thiệu</a>
+        <a href="#projects" class="hover:text-[#66FF33]">Dự án</a>
+        <a href="#news" class="hover:text-[#66FF33]">Tin tức</a>
+        <a href="#contact" class="hover:text-[#66FF33]">Liên hệ</a>
+      </nav>
+      <a href="tel:0999999999" class="btn-brand px-4 py-2 rounded-full font-semibold shadow">0999 999 999</a>
+    </div>  
+  </header>
+
+  <section id="hero" class="relative h-[92vh] md:h-screen flex items-center justify-center">
+    <img
+      src="/khu-park-river-ecopark-02.jpg"
+      alt="Ecopark Lagoon"
+      class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center text-white px-4" data-fade>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">Ecopark</h1>
+      <p class="mt-4 md:text-xl opacity-95"><b>THÀNH PHỐ TRIỆU CÂY XANH - BÌNH YÊN SÔI ĐỘNG. </b></p>
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <a href="#projects" class="btn-brand px-6 py-3 rounded-full font-semibold">Xem chi tiết</a>
+        <a href="#about" class="px-6 py-3 rounded-full border border-white/70 text-white hover:bg-white/10">Tìm hiểu thêm</a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2">
+      <div class="w-2 h-2 rounded-full bg-white/80 animate-bounce"></div>
+    </div>
+  </section>
+
+  <section id="about" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+      <div class="rounded-2xl overflow-hidden shadow-lg" data-fade>
+        <img src="/cung-duong-tai-ecopark.jpg" alt="Ecopark View" class="w-full h-full object-cover">
+      </div>
+      <div data-fade>
+        <h2 class="text-2xl md:text-3xl font-bold brand">THÀNH PHỐ XANH - ECOPARK</h2>
+        <p class="mt-4 text-gray-600 leading-relaxed">
+          Giống như nhiều đô thị phồn vinh trên thế giới đều gắn liền với một dòng sông như Paris, London, Vienne..., khu đô thị Ecopark trải dài bên bờ sông Bắc Hưng Hải, được sông Hồng và sông Đuống trù phú bao quanh, là nơi phong thủy tượng trưng cho “nhân vượng, gia an”.<br>
+          Chỉ cách trung tâm Hà Nội 25 phút lái xe, Ecopark được vinh danh là đại đô thị sinh thái đẳng cấp, đáng sống nhất miền Bắc, sở hữu những sản phẩm nhà ở đặc biệt được xây dựng theo công nghệ xanh độc đáo với không gian mở rộng thoáng, tràn ngập hơi thở của thiên nhiên cùng 4 công viên rộng lớn, hàng triệu cây xanh cùng hệ thống tiện ích thể thao, 
+          vui chơi, giải trí, giáo dục toàn diện.
+        </p>
+        <p class="mt-4"><strong>Chủ đầu tư:</strong> Tập đoàn Ecopark</p>
+        <a class="inline-block mt-6 btn-brand px-6 py-3 rounded-full font-semibold" href="#">Xem chi tiết dự án</a>
+      </div>
+    </div>
+  </section>
+  
+  <section id="vinahomes" class="relative py-20 bg-gradient-to-b from-[#f8fff8] to-[#eaffea] overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,rgba(102,255,51,0.15),transparent_70%)]"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <h3 class="text-2xl md:text-3xl font-bold text-[#66FF33] mb-12 drop-shadow-sm">
+        KEYLAND – CUNG CẤP GIẢI PHÁP BĐS TOÀN DIỆN
+      </h3>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+        <div class="feature-card" data-fade>
+          <div class="icon-box">
+            <span class="text-3xl">🏗️</span>
+          </div>
+          <h4 class="mt-5 font-semibold text-lg">Sản phẩm đa dạng</h4>
+          <p class="text-sm text-gray-600 mt-2">Giá gốc từ CDT, chính sách bán hàng ưu đãi.</p>
+        </div>
+
+        <div class="feature-card" data-fade>
+          <div class="icon-box">
+            <span class="text-3xl">📑</span>
+          </div>
+          <h4 class="mt-5 font-semibold text-lg">Thông tin minh bạch</h4>
+          <p class="text-sm text-gray-600 mt-2">Cập nhật nhanh, rõ ràng, chính xác.</p>
+        </div>
+
+        <div class="feature-card" data-fade>
+          <div class="icon-box">
+            <span class="text-3xl">⚙️</span>
+          </div>
+          <h4 class="mt-5 font-semibold text-lg">Quy trình đơn giản</h4>
+          <p class="text-sm text-gray-600 mt-2">Thủ tục ký HĐ thuận tiện, nhanh chóng.</p>
+        </div>
+
+        <div class="feature-card" data-fade>
+          <div class="icon-box">
+            <span class="text-3xl">🏆</span>
+          </div>
+          <h4 class="mt-5 font-semibold text-lg">Thương hiệu uy tín</h4>
+          <p class="text-sm text-gray-600 mt-2">Đối tác tin cậy của các ngân hàng & nhà thầu lớn.</p>
+        </div>
+      </div>
+
+      <a href="#" class="inline-block mt-10 px-8 py-3 rounded-full bg-[#66FF33] text-black font-semibold shadow-lg hover:scale-105 hover:shadow-2xl transition-all duration-300">
+        Tìm hiểu thêm
+      </a>
+    </div>
+  </section>
+
+  <section id="projects" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4 mb-8">
+        <h3 class="text-2xl md:text-3xl font-bold brand">Dự án mới nhất cho bạn</h3>
+        <a href="/san-pham" class="text-sm md:text-base font-semibold inline-flex items-center gap-2 hover:opacity-80">
+          Xem thêm <span aria-hidden>→</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Card 1: Biệt thự Song Lập -->
+        <article class="project-card" data-project data-fade>
+          <div class="box-image">
+            <img src="/ban bt song lap.jpg" alt="Biệt thự Song Lập" data-hero>
+            <div class="status-ribbon">VIP</div>
+          </div>
+          <div class="thumbs" data-thumbs>
+            <div class="thumb active"><img src="/ban bt song lap.jpg" alt=""></div>
+            <div class="thumb"><img src="/bds1.jpg" alt=""></div>
+            <div class="thumb"><img src="/bds2.jpg" alt=""></div>
+            <div class="thumb"><img src="/bds3.jpg" alt=""></div>
+          </div>
+          <div class="project-content">
+            <div class="project-title">Biệt thự Song Lập</div>
+            <div class="project-addr"><span class="pin">📍</span>Biệt thự Vườn Mai</div>
+            <div class="project-info">
+              <span>🛏️ 4 phòng ngủ</span>
+              <span>📐 162 m²</span>
+            </div>
+            <div class="project-meta">
+              <div class="project-price">Giá: <b>29 tỷ</b></div>
+            </div>
+          </div>
+          <div class="project-cta">
+            <a href="/du-an/biet-thu-song-lap" class="btn">Xem thêm</a>
+            <a href="tel:0858232232" class="btn primary">Liên hệ</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Saigon Sports City -->
+        <article class="project-card" data-project data-fade>
+          <div class="box-image">
+            <img src="/khu-biet-thu-vuon-tung-ecopark-01.jpg" alt="Saigon Sports City" data-hero>
+            <div class="status-ribbon">Ưu đãi</div>
+          </div>
+          <div class="thumbs" data-thumbs>
+            <div class="thumb active"><img src="/bds1.jpg" alt=""></div>
+            <div class="thumb"><img src="/ban bt song lap.jpg" alt=""></div>
+            <div class="thumb"><img src="/cung-duong-tai-ecopark.jpg" alt=""></div>
+            <div class="thumb"><img src="/du-an-ecopark-1.jpg" alt=""></div>
+          </div>
+          <div class="project-content">
+            <div class="project-title">Biệt thự Đơn Lập</div>
+            <div class="project-addr"><span class="pin">📍</span>Park River</div>
+            <div class="project-info">
+              <span>🛏️ 3 phòng ngủ</span>
+              <span>📐 80-120 m²</span>
+            </div>
+            <div class="project-meta">
+              <div class="project-price">Giá: <b>90 triệu/m²</b></div>
+            </div>
+          </div>
+          <div class="project-cta">
+            <a href="#" class="btn">Xem thêm</a>
+            <a href="tel:0858232232" class="btn primary">Liên hệ</a>
+          </div>
+        </article>
+
+        <!-- Card 3: The Grand Manhattan -->
+        <article class="project-card" data-project data-fade>
+          <div class="box-image">
+            <img src="/khu-biet-thu-vuon-mai-ecopark-01.jpg" alt="The Grand Manhattan" data-hero>
+            <div class="status-ribbon">Độc quyền</div>
+          </div>
+          <div class="thumbs" data-thumbs>
+            <div class="thumb active"><img src="/khu-biet-thu-vuon-tung-ecopark-01.jpg" alt=""></div>
+            <div class="thumb"><img src="/bds1.jpg" alt=""></div>
+            <div class="thumb"><img src="/bds3.jpg" alt=""></div>
+            <div class="thumb"><img src="/bds4.jpg" alt=""></div>
+          </div>
+          <div class="project-content">
+            <div class="project-title">Thuê Biệt thự Song Lập</div>
+            <div class="project-addr"><span class="pin">📍</span>Quận 1, TP.HCM</div>
+            <div class="project-info">
+              <span>🛏️ 2 phòng ngủ</span>
+              <span>📐 78 m²</span>
+            </div>
+            <div class="project-meta">
+              <div class="project-price">Giá: <b>160 triệu/m²</b></div>
+            </div>
+          </div>
+          <div class="project-cta">
+            <a href="#" class="btn">Xem thêm</a>
+            <a href="tel:0858232232" class="btn primary">Liên hệ</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <h3 class="text-center text-2xl md:text-3xl font-bold brand mb-10">Cảm nhận của khách hàng</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-white rounded-2xl shadow" data-fade>
+          <h4 class="font-semibold">Hà Văn Thắng <span class="text-gray-500 text-sm">• Đống Đa</span></h4>
+          <p class="mt-2 text-gray-600 text-sm">"Dịch vụ tận tâm, nhanh chóng. Mình rất thích thái độ chuyên nghiệp của đội ngũ."</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow" data-fade>
+          <h4 class="font-semibold">Đồng Văn Linh <span class="text-gray-500 text-sm">• Hai Bà Trưng</span></h4>
+          <p class="mt-2 text-gray-600 text-sm">"Tìm được căn hợp ý và hỗ trợ pháp lý rõ ràng."</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow" data-fade>
+          <h4 class="font-semibold">Nguyễn Văn Đức <span class="text-gray-500 text-sm">• Đống Đa</span></h4>
+          <p class="mt-2 text-gray-600 text-sm">"Thái độ làm việc chuyên nghiệp & nhiệt tình."</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow" data-fade>
+          <h4 class="font-semibold">Nguyễn Quang Trung <span class="text-gray-500 text-sm">• Hoàn Kiếm</span></h4>
+          <p class="mt-2 text-gray-600 text-sm">"Hài lòng về tiến độ & giá bán minh bạch."</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow" data-fade>
+          <h4 class="font-semibold">Nguyễn Thị Thắm <span class="text-gray-500 text-sm">• Ba Đình</span></h4>
+          <p class="mt-2 text-gray-600 text-sm">"Không gian sống xanh, tiện ích đầy đủ."</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow" data-fade>
+          <h4 class="font-semibold">A. Trần Văn Minh <span class="text-gray-500 text-sm">• Nam Từ Liêm</span></h4>
+          <p class="mt-2 text-gray-600 text-sm">"Tư vấn tận tâm, thủ tục nhanh."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <h3 class="text-center text-2xl md:text-3xl font-bold brand mb-10">Người mua hàng thông minh</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <article class="bg-gray-50 rounded-2xl overflow-hidden border" data-fade>
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1400&auto=format&fit=crop" class="w-full h-44 object-cover" alt="">
+          <div class="p-5">
+            <h4 class="font-semibold">7 bí kíp bán nhà nhanh với giá cao</h4>
+            <p class="mt-1 text-xs text-gray-500">07/09/2020 • Tin tức</p>
+          </div>
+        </article>
+        <article class="bg-gray-50 rounded-2xl overflow-hidden border" data-fade>
+          <img src="/phoi-canh-hoc-vien-golf.jpeg" class="w-full h-44 object-cover" alt="">
+          <div class="p-5">
+            <h4 class="font-semibold">Những điều không nên bỏ qua khi mua nhà cũ</h4>
+            <p class="mt-1 text-xs text-gray-500">07/09/2020 • Tin tức</p>
+          </div>
+        </article>
+        <article class="bg-gray-50 rounded-2xl overflow-hidden border" data-fade>
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1400&auto=format&fit=crop" class="w-full h-44 object-cover" alt="">
+          <div class="p-5">
+            <h4 class="font-semibold">Làm thế nào để vay ngân hàng khi mua nhà?</h4>
+            <p class="mt-1 text-xs text-gray-500">07/09/2020 • Tin tức</p>
+          </div>
+        </article>
+        <article class="bg-gray-50 rounded-2xl overflow-hidden border" data-fade>
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1400&auto=format&fit=crop" class="w-full h-44 object-cover" alt="">
+          <div class="p-5">
+            <h4 class="font-semibold">Cách kiểm tra sổ đỏ, sổ hồng đã xoá thế chấp</h4>
+            <p class="mt-1 text-xs text-gray-500">07/09/2020 • Tin tức</p>
+          </div>
+        </article>
+        <article class="bg-gray-50 rounded-2xl overflow-hidden border" data-fade>
+          <img src="https://images.unsplash.com/photo-1481887328591-3e277f9473dc?q=80&w=1400&auto=format&fit=crop" class="w-full h-44 object-cover" alt="">
+          <div class="p-5">
+            <h4 class="font-semibold">13 câu hỏi cần trả lời trước khi mua nhà</h4>
+            <p class="mt-1 text-xs text-gray-500">07/09/2020 • Tin tức</p>
+          </div>
+        </article>
+        <article class="bg-gray-50 rounded-2xl overflow-hidden border" data-fade>
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1400&auto=format&fit=crop" class="w-full h-44 object-cover" alt="">
+          <div class="p-5">
+            <h4 class="font-semibold">Mất bao lâu để mua một ngôi nhà?</h4>
+            <p class="mt-1 text-xs text-gray-500">07/09/2020 • Tin tức</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-[#66FF33] text-black py-10 text-center">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <p class="font-semibold text-lg">© 2025 Ecopark Hưng Yên – Bán biệt thự</p>
+      <p class="text-sm mt-1">Vinhomes Ocean Park – Gia Lâm – Hà Nội • 0999999999 • batdongsan@gmail.com</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== GSAP Animations =====
+    if (typeof gsap !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Header scroll effect
+      const header = document.querySelector("header");
+      const onScroll = () => {
+        if (window.scrollY > 10) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+      };
+      window.addEventListener("scroll", onScroll);
+      onScroll();
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (!id || id === "#") return;
+          const el = document.querySelector(id);
+          if (!el) return;
+          e.preventDefault();
+          const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        });
+      });
+
+      // Hero parallax
+      const hero = document.querySelector("#hero");
+      if (hero) {
+        gsap.fromTo(
+          hero.querySelector("img"),
+          { scale: 1.08 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+
+        const heroInner = hero.querySelector("[data-fade]");
+        if (heroInner) {
+          gsap.fromTo(
+            heroInner,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1,
+              ease: "power2.out",
+              delay: 0.15,
+            }
+          );
+        }
+      }
+
+      // Fade-up animation for all data-fade elements
+      gsap.utils.toArray("[data-fade]").forEach((el) => {
+        if (hero && hero.contains(el) && el !== hero) return;
+
+        gsap.to(el, {
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        });
+      });
+
+      // Stagger animations for grids
+      const staggerSections = [
+        "#projects .projects-grid > *",
+        "#testimonials .grid > *",
+        "#news .grid > *",
+      ];
+
+      staggerSections.forEach((selector) => {
+        const items = gsap.utils.toArray(selector);
+        if (!items.length) return;
+
+        gsap.set(items, { opacity: 0, y: 35 });
+
+        ScrollTrigger.batch(items, {
+          interval: 0.1,
+          batchMax: 6,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              stagger: 0.06,
+            }),
+          start: "top 88%",
+        });
+      });
+
+      // Section title reveal
+      gsap.utils.toArray("section h2, section h3").forEach((title) => {
+        gsap.from(title, {
+          scrollTrigger: { trigger: title, start: "top 92%" },
+          yPercent: 20,
+          opacity: 0,
+          duration: 0.6,
+          ease: "power3.out",
+        });
+      });
+
+      // Prefers-reduced-motion
+      const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (mediaQuery.matches) {
+        ScrollTrigger.getAll().forEach((st) => st.disable());
+        document.querySelectorAll("[data-fade]").forEach((el) => {
+          el.style.opacity = 1;
+          el.style.transform = "none";
+        });
+      }
+    }
+
+    // ===== Project Card Image Gallery =====
+    document.querySelectorAll('[data-project]').forEach(card => {
+      const hero = card.querySelector('[data-hero]');
+      const thumbs = card.querySelectorAll('.thumb');
+
+      const applyActive = (thumb) => {
+        thumbs.forEach(x => x.classList.remove('active'));
+        thumb.classList.add('active');
+        const newSrc = thumb.querySelector('img').src;
+        hero.src = newSrc;
+      };
+
+      const isNoHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+      thumbs.forEach(t => {
+        if (isNoHover) {
+          // Mobile: click to change
+          t.addEventListener('click', () => applyActive(t));
+        } else {
+          // Desktop: hover to change
+          t.addEventListener('mouseenter', () => applyActive(t));
+          // Also support click for accessibility
+          t.addEventListener('click', () => applyActive(t));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
